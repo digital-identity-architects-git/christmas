@@ -35,6 +35,8 @@
       overflow: hidden;
       isolation: isolate;
       padding: 6rem 1rem 4rem;
+      /* Fallback if the photo is missing: deep night-sky gradient */
+      background: radial-gradient(ellipse at 50% 80%, #1f4d36 0%, #0b1a3a 55%, #050a14 100%);
     }
     .hero__bg {
       position: absolute;
@@ -137,7 +139,8 @@
       alt="San Antonio River Walk glowing with Christmas lights at night"
       width="1920" height="1080"
       fetchpriority="high"
-      decoding="async">
+      decoding="async"
+      onerror="this.style.display='none'">
 
     <div class="hero__content">
       <span class="hero__eyebrow">Holiday Season 2026</span>

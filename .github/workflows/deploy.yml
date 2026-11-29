@@ -1,7 +1,9 @@
 name: Deploy website via FTP
 
-# Paused: manual run only until the target folder is fixed
 on:
+  push:
+    branches: [claude/great-cray-hutm9i, main]
+    paths: ["public_html/**", ".github/workflows/deploy.yml"]
   workflow_dispatch:
 
 concurrency:
@@ -26,7 +28,7 @@ jobs:
       - name: Back up current homepage and check the hero image is on the server
         run: |
           mkdir -p backup
-          DIR="${FTP_SERVER_DIR%/}"
+          DIR="san-antonio-christmas-light-installation.com/public_html"
           lftp -p "${FTP_PORT:-21}" -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
             set ssl:verify-certificate no;
             set net:max-retries 2;
@@ -54,7 +56,7 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           port: ${{ secrets.FTP_PORT }}
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          server-dir: san-antonio-christmas-light-installation.com/public_html/
           local-dir: ./public_html/
           exclude: |
             **/.git*
