@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christmas in San Antonio | Holiday Lights, Events &amp; Things to Do</title>
+  <meta name="description" content="Plan the perfect Christmas in San Antonio: River Walk lights, holiday events, markets, and festive things to do all season long.">
+
+  <!-- Load the hero photo first so the page feels instant (good for Google's Core Web Vitals) -->
+  <link rel="preload" as="image" href="img/hero-christmas-san-antonio.webp" fetchpriority="high">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold: #f2c14e;
+      --red: #c8102e;
+      --cream: #fff8ec;
+      --ink: #0d1b14;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", system-ui, sans-serif; background: var(--ink); color: var(--cream); }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      isolation: isolate;
+      padding: 6rem 1rem 4rem;
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: -2;
+      animation: slowzoom 20s ease-out forwards;
+    }
+    /* Dark gradient over the photo so the white text is always readable */
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at center, rgba(0,0,0,.25) 0%, rgba(0,0,0,.65) 100%),
+        linear-gradient(to bottom, rgba(0,0,0,.35) 0%, rgba(0,0,0,.15) 40%, rgba(13,27,20,.95) 100%);
+    }
+    .hero__content { max-width: 52rem; }
+    .hero__eyebrow {
+      display: inline-block;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(242,193,78,.5);
+      border-radius: 999px;
+      padding: .45rem 1.1rem;
+      margin-bottom: 1.5rem;
+      background: rgba(0,0,0,.25);
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2.5rem, 7vw, 5.25rem);
+      line-height: 1.05;
+      font-weight: 700;
+      text-shadow: 0 4px 30px rgba(0,0,0,.5);
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 span { color: var(--gold); font-style: italic; white-space: nowrap; }
+    .hero p {
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      line-height: 1.6;
+      max-width: 38rem;
+      margin: 0 auto 2.25rem;
+      color: rgba(255,248,236,.92);
+      text-shadow: 0 2px 12px rgba(0,0,0,.5);
+    }
+    .hero__buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 1rem 2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn--primary { background: var(--red); color: #fff; box-shadow: 0 10px 30px rgba(200,16,46,.45); }
+    .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(200,16,46,.6); }
+    .btn--ghost { color: var(--cream); border: 2px solid rgba(255,248,236,.7); background: rgba(0,0,0,.2); }
+    .btn--ghost:hover { background: var(--cream); color: var(--ink); }
+    .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    .hero__scroll {
+      position: absolute;
+      bottom: 1.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,248,236,.8);
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      animation: bob 2s ease-in-out infinite;
+    }
+
+    @keyframes slowzoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+    @keyframes bob { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .hero__bg, .hero__scroll { animation: none; }
+    }
+    @media (max-width: 480px) {
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== HERO START ========== -->
+  <header class="hero">
+    <img
+      class="hero__bg"
+      src="img/hero-christmas-san-antonio.webp"
+      alt="San Antonio River Walk glowing with Christmas lights at night"
+      width="1920" height="1080"
+      fetchpriority="high"
+      decoding="async">
+
+    <div class="hero__content">
+      <span class="hero__eyebrow">Holiday Season 2026</span>
+      <h1>Christmas in <span>San Antonio</span></h1>
+      <p>Millions of twinkling lights on the River Walk, festive markets, mariachi carols, and holiday traditions you'll only find in the heart of Texas.</p>
+      <div class="hero__buttons">
+        <a class="btn btn--primary" href="#events">See Holiday Events</a>
+        <a class="btn btn--ghost" href="#plan">Plan Your Visit</a>
+      </div>
+    </div>
+
+    <a class="hero__scroll" href="#events" aria-label="Scroll down">Scroll ↓</a>
+  </header>
+  <!-- ========== HERO END ========== -->
+
+  <main id="events"></main>
+
+</body>
+</html>
