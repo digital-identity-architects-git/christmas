@@ -1,4 +1,4 @@
-name: Fetch live page and clean up stray upload
+name: Fetch live pages (read-only backup)
 
 on:
   push:
@@ -20,24 +20,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
-      - name: Download Default.html and remove the stray public_html folder made by the first deploy
+      - name: List the site and download every page (no changes on server)
         run: |
           mkdir -p live-backup
           lftp -p "${FTP_PORT:-21}" -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
             set ssl:verify-certificate no;
             set net:max-retries 2;
             set net:timeout 20;
-            get san-antonio-christmas-light-installation.com/public_html/Default.html -o live-backup/Default.html;
-            rm public_html/index.html;
-            rm public_html/.ftp-deploy-sync-state.json;
-            rmdir public_html;
-            echo '=== login folder after cleanup ==='; cls -la;
+            echo '=== login folder ==='; cls -la;
+            echo '=== site folder (2 levels) ==='; find -d 3 san-antonio-christmas-light-installation.com/;
+            mirror --verbose --exclude-glob *.webp --exclude-glob *.jpg --exclude-glob *.png --exclude-glob *.mp4 san-antonio-christmas-light-installation.com/public_html/ live-backup/;
             bye"
-          ls -la live-backup
-      - name: Commit the downloaded page to the branch
+          find live-backup -type f -exec ls -la {} \;
+      - name: Commit the downloaded pages to the branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add live-backup/Default.html
-          git commit -m "Backup of live Default.html from server" || echo "nothing to commit"
-          git push
+          git add -A live-backup || true
+          git commit -m "Backup of live site pages from server" || echo "nothing to commit"
+          git push || true
