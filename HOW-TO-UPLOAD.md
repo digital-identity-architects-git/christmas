@@ -32,3 +32,9 @@ Click **Save Changes**. Done.
 
 The file name must match exactly, including lowercase letters:
 `img/hero-christmas-san-antonio.webp`
+
+## How the site is built (for whoever edits it next)
+
+- Page text lives in `src/fragments/` (one file per page, blog posts in `src/fragments/posts/`).
+- Run `python3 src/build.py` to rebuild every page in `public_html/` with the shared hero, menu and footer.
+- Pushing to GitHub uploads `public_html/` to the live site automatically.

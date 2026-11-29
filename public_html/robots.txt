@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://san-antonio-christmas-light-installation.com/sitemap.xml
