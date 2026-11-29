@@ -1,0 +1,29 @@
+name: Inspect FTP folders (read-only)
+
+on:
+  push:
+    branches: [claude/great-cray-hutm9i]
+    paths: [".github/workflows/ftp-inspect.yml"]
+  workflow_dispatch:
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      FTP_PORT: ${{ secrets.FTP_PORT }}
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: List what the FTP login sees and find the hero image
+        run: |
+          lftp -p "${FTP_PORT:-21}" -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+            set ssl:verify-certificate no;
+            set net:max-retries 2;
+            set net:timeout 20;
+            echo '=== pwd after login ==='; pwd;
+            echo '=== login folder ==='; cls -la;
+            echo '=== search for hero image (3 levels) ===';
+            find -d 3 . | grep -iE 'hero-christmas|index\\.html|/img/?$|ftp-deploy';
+            bye" | sed -E "s/$FTP_USERNAME/<user>/g"
