@@ -22,8 +22,10 @@ jobs:
             set ssl:verify-certificate no;
             set net:max-retries 2;
             set net:timeout 20;
-            echo '=== pwd after login ==='; pwd;
             echo '=== login folder ==='; cls -la;
-            echo '=== search for hero image (3 levels) ===';
-            find -d 3 . | grep -iE 'hero-christmas|index\\.html|/img/?$|ftp-deploy';
+            echo '=== stray public_html (made by first deploy) ==='; cls -la public_html/;
+            echo '=== site folder ==='; cls -la san-antonio-christmas-light-installation.com/;
+            echo '=== site folder public_html ==='; cls -la san-antonio-christmas-light-installation.com/public_html/;
+            echo '=== site folder public_html/img ==='; cls -la san-antonio-christmas-light-installation.com/public_html/img/;
+            echo '=== site folder img ==='; cls -la san-antonio-christmas-light-installation.com/img/;
             bye" | sed -E "s/$FTP_USERNAME/<user>/g"
