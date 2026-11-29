@@ -13,15 +13,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="css/site.css">
+
   <style>
-    :root {
-      --gold: #f2c14e;
-      --red: #c8102e;
-      --cream: #fff8ec;
-      --ink: #0d1b14;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Inter", system-ui, sans-serif; background: var(--ink); color: var(--cream); }
 
     /* ===== HERO ===== */
     .hero {
@@ -91,20 +85,6 @@
       text-shadow: 0 2px 12px rgba(0,0,0,.5);
     }
     .hero__buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-    .btn {
-      display: inline-block;
-      padding: 1rem 2rem;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 1rem;
-      text-decoration: none;
-      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
-    }
-    .btn--primary { background: var(--red); color: #fff; box-shadow: 0 10px 30px rgba(200,16,46,.45); }
-    .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(200,16,46,.6); }
-    .btn--ghost { color: var(--cream); border: 2px solid rgba(255,248,236,.7); background: rgba(0,0,0,.2); }
-    .btn--ghost:hover { background: var(--cream); color: var(--ink); }
-    .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
     .hero__scroll {
       position: absolute;
@@ -124,12 +104,21 @@
     @media (prefers-reduced-motion: reduce) {
       .hero__bg, .hero__scroll { animation: none; }
     }
-    @media (max-width: 480px) {
-      .btn { width: 100%; }
-    }
   </style>
 </head>
 <body>
+
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a class="nav__brand" href="index.html">San Antonio <span>Christmas Lights</span></a>
+      <ul class="nav__links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a class="nav__phone" href="tel:+15126799023">(512) 679-9023</a></li>
+      </ul>
+    </div>
+  </nav>
 
   <!-- ========== HERO START ========== -->
   <header class="hero">
@@ -147,16 +136,28 @@
       <h1>Expert Christmas Light Installation in <span>San Antonio, Texas</span></h1>
       <p>We offer professional Christmas light installation in San Antonio, Texas! Tired of getting quoted outrageous prices? Try us! We keep our prices more reasonable to make Christmas light installation accessible to our fellow San Antonians!</p>
       <div class="hero__buttons">
-        <a class="btn btn--primary" href="#quote">Get a Quote</a>
-        <a class="btn btn--ghost" href="#work">See Our Work</a>
+        <a class="btn btn--primary" href="contact.html">Get a Quote</a>
+        <a class="btn btn--ghost" href="tel:+15126799023">Call (512) 679-9023</a>
       </div>
     </div>
 
-    <a class="hero__scroll" href="#events" aria-label="Scroll down">Scroll ↓</a>
-  </header>
+      </header>
   <!-- ========== HERO END ========== -->
 
-  <main id="events"></main>
+  <footer class="footer">
+    <div class="wrap">
+      <div>
+        <strong style="color:var(--cream)">San Antonio Christmas Light Installation</strong><br>
+        <a href="tel:+15126799023">(512) 679-9023</a> ·
+        <a href="mailto:service@san-antonio-christmas-light-installation.com">service@san-antonio-christmas-light-installation.com</a>
+      </div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
 
 </body>
 </html>
