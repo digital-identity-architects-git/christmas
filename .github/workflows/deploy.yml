@@ -1,9 +1,7 @@
 name: Deploy website via FTP
 
+# Paused: manual run only until the target folder is fixed
 on:
-  push:
-    branches: [claude/great-cray-hutm9i, main]
-    paths: ["public_html/**", ".github/workflows/deploy.yml"]
   workflow_dispatch:
 
 concurrency:
