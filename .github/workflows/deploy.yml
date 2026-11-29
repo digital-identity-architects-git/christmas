@@ -1,0 +1,63 @@
+name: Deploy website via FTP
+
+on:
+  push:
+    branches: [claude/great-cray-hutm9i, main]
+    paths: ["public_html/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: ftp-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      FTP_PORT: ${{ secrets.FTP_PORT }}
+      FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Back up current homepage and check the hero image is on the server
+        run: |
+          mkdir -p backup
+          DIR="${FTP_SERVER_DIR%/}"
+          lftp -p "${FTP_PORT:-21}" -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+            set ssl:verify-certificate no;
+            set net:max-retries 2;
+            set net:timeout 20;
+            echo '--- files in site folder ---';
+            cls -l $DIR/;
+            echo '--- files in img folder ---';
+            cls -l $DIR/img/;
+            get $DIR/index.html -o backup/index.html;
+            bye" || echo "No existing index.html to back up (or listing failed) - continuing"
+          ls -la backup
+
+      - name: Save backup so it can be restored
+        uses: actions/upload-artifact@v4
+        with:
+          name: homepage-backup-${{ github.run_number }}
+          path: backup/
+          if-no-files-found: ignore
+          retention-days: 90
+
+      - name: Upload site over FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: ${{ secrets.FTP_PORT }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          local-dir: ./public_html/
+          exclude: |
+            **/.git*
+            **/.git*/**
